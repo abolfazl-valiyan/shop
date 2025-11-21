@@ -1,0 +1,57 @@
+{#{% extends 'parent/base.html' %}#}
+{#{% block title %}verify code{% endblock %}#}
+{##}
+{#{% block content %}#}
+{#    <h2>بررسی کد تایید</h2>#}
+{##}
+{#    {% for i in messages %}#}
+{#        <div>#}
+{#            {{ i }}#}
+{#        </div>#}
+{#    {% endfor %}#}
+{##}
+{#    <form method="post">#}
+{#        {% csrf_token %}#}
+{#        <input type="text" name="code" placeholder="کد تایید">#}
+{#        <button type="submit">تایید کد</button>#}
+{#    </form>#}
+{#{% endblock %}#}
+{% extends 'parent/base.html' %}
+{% load static %}
+{% block title %}بررسی کد تایید{% endblock %}
+
+{% block content %}
+<div class="section trending">
+  <div class="container">
+    <div class="row justify-content-center">  <!-- برای وسط‌چین کردن کل row -->
+      <div class="col-lg-6 col-md-8 mx-auto">  <!-- col-lg-6 رو به col-md-8 تغییر دادم برای موبایل بهتر، و mx-auto -->
+        <div class="trending-items text-center">  <!-- text-center به کل div اضافه کردم -->
+          <div class="item">
+            <div class="down-content">
+              <h2 class="mb-4">بررسی کد تایید</h2>
+
+              <!-- نمایش پیام‌ها -->
+              {% if messages %}
+                {% for message in messages %}
+                  <div class="alert {% if message.tags %}alert-{{ message.tags }}{% endif %} mb-3 mx-auto" style="max-width: 400px;">  <!-- mx-auto برای وسط‌چین پیام‌ها -->
+                    {{ message }}
+                  </div>
+                {% endfor %}
+              {% endif %}
+
+              <!-- فرم -->
+              <form method="post" class="text-center">
+                {% csrf_token %}
+                <div class="form-group mb-3">  <!-- هر فیلد رو در div وسط‌چین بذار -->
+                  <input type="text" name="code" class="form-control" placeholder="کد تایید" style="max-width: 300px; margin: 0 auto; display: block;">
+                </div>
+                <button type="submit" class="btn btn-primary">تایید کد</button>
+              </form>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+{% endblock %}

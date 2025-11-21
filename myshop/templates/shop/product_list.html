@@ -1,0 +1,147 @@
+{#{% extends 'parent/base.html' %}#}
+{#{% load static %}#}
+{#{% block title %}لیست محصولات{% endblock %}#}
+{#{% block content %}#}
+{#    <div class="product-list-page">#}
+{##}
+{#        <!-- تیتر صفحه -->#}
+{#        {% if category %}#}
+{#            <h1>لیست محصولات براساس {{ category.name }}</h1>#}
+{#        {% else %}#}
+{#            <h1>لیست محصولات</h1>#}
+{#        {% endif %}#}
+{##}
+{#        <!-- دسته‌بندی‌ها -->#}
+{#        <div class="category-links">#}
+{#            <a href="{% url 'shop:products' %}">همه</a>#}
+{#            {% for ct in categories %}#}
+{#                <a href="{{ ct.get_absolute_url }}">{{ ct.name }}</a>#}
+{#            {% endfor %}#}
+{#        </div>#}
+{##}
+{#        <!-- لیست محصولات -->#}
+{#        <div class="product-list">#}
+{#            {% for product in products %}#}
+{#                <div class="product-card">#}
+{#                    <a href="{{ product.get_absolute_url }}" class="product-name">{{ product.name }}</a>#}
+{#                    {% if product.images.first %}#}
+{#                        <img src="{{ product.images.first.image_file.url }}" alt="{{ product.name }}">#}
+{#                    {% endif %}#}
+{#                    <span class="product-price">{{ product.price }} تومان</span>#}
+{#                    {% if product.new_price %}#}
+{#                        <span class="product-new-price">{{ product.new_price }} تومان</span>#}
+{#                    {% endif %}#}
+{#                </div>#}
+{#            {% empty %}#}
+{#                <p>محصولی یافت نشد.</p>#}
+{#            {% endfor %}#}
+{#        </div>#}
+{##}
+{#        <!-- پجینیشن -->#}
+{#        <div class="pagination">#}
+{#            <span class="step-links">#}
+{#                {% if products.has_previous %}#}
+{#                    <a href="?page=1">&laquo; اول</a>#}
+{#                    <a href="?page={{ products.previous_page_number }}">قبلی</a>#}
+{#                {% endif %}#}
+{##}
+{#                <span class="current">#}
+{#                    صفحه {{ products.number }} از {{ products.paginator.num_pages }}#}
+{#                </span>#}
+{##}
+{#                {% if products.has_next %}#}
+{#                    <a href="?page={{ products.next_page_number }}">بعدی</a>#}
+{#                    <a href="?page={{ products.paginator.num_pages }}">آخر &raquo;</a>#}
+{#                {% endif %}#}
+{#            </span>#}
+{#        </div>#}
+{##}
+{#    </div>#}
+{#{% endblock %}#}
+
+{% extends 'parent/base.html' %}
+{% load static %}
+{% block title %}لیست محصولات{% endblock %}
+{% block content %}
+
+<div class="section trending">
+  <div class="container">
+
+    <!-- فیلتر دسته‌بندی‌ها -->
+    <ul class="trending-filter">
+    <li>
+    <a class="{% if not category %}is_active{% endif %}" href="{% url 'shop:product_list' %}">مشاهده همه</a>
+    </li>
+    {% for ct in categories %}
+    <li>
+    <a class="{% if category and category.slug == ct.slug %}is_active{% endif %}" href="{{ ct.get_absolute_url }}">{{ ct.name }}</a>
+    </li>
+    {% endfor %}
+    </ul>
+
+
+    <!-- لیست محصولات -->
+    <div class="row trending-box">
+      {% for product in products %}
+      <div class="col-lg-3 col-md-6 align-self-center mb-30 trending-items">
+        <div class="item">
+          <div class="thumb">
+            <a href="{{ product.get_absolute_url }}">
+              {% if product.images.first %}
+                <img src="{{ product.images.first.image_file.url }}" alt="{{ product.name }}">
+              {% else %}
+                <img src="{% static 'images/no-image.jpg' %}" alt="بدون تصویر">
+              {% endif %}
+            </a>
+
+            {% if product.off %}
+              <span class="price">
+                <em>{{ product.price|floatformat:0 }} تومان</em>
+                {{ product.new_price|floatformat:0 }} تومان
+              </span>
+            {% else %}
+              <span class="price">{{ product.price|floatformat:0 }} تومان</span>
+            {% endif %}
+          </div>
+
+          <div class="down-content">
+            <span class="category">{{ product.category.name }}</span>
+            <h4>{{ product.name }}</h4>
+            <a href="{{ product.get_absolute_url }}"><i class="fa fa-shopping-bag"></i></a>
+          </div>
+        </div>
+      </div>
+      {% empty %}
+      <p class="text-center text-gray-400 mt-5">محصولی یافت نشد.</p>
+      {% endfor %}
+    </div>
+
+    <!-- پجینیشن -->
+    {% if products.paginator.num_pages > 1 %}
+    <div class="row mt-4">
+      <div class="col-lg-12">
+        <ul class="pagination">
+          {% if products.has_previous %}
+            <li><a href="?page={{ products.previous_page_number }}"> &lt; </a></li>
+          {% endif %}
+
+          {% for i in products.paginator.page_range %}
+            {% if products.number == i %}
+              <li><a class="is_active" href="#">{{ i }}</a></li>
+            {% else %}
+              <li><a href="?page={{ i }}">{{ i }}</a></li>
+            {% endif %}
+          {% endfor %}
+
+          {% if products.has_next %}
+            <li><a href="?page={{ products.next_page_number }}"> &gt; </a></li>
+          {% endif %}
+        </ul>
+      </div>
+    </div>
+    {% endif %}
+
+  </div>
+</div>
+
+{% endblock %}

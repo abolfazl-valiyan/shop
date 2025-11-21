@@ -1,0 +1,14 @@
+{% extends 'parent/base.html' %}
+{% block title %}payment{% endblock %}
+
+{% block content %}
+    {% if success %}
+        <p>پرداخت موفق</p>
+        <p>{{ RefID }} :شماره پیگیری</p>
+        <p>{{ order_id }}:شماره سفارش</p>
+    {% else %}
+        <p>بازگشت به لیست محصولات</p>
+    {% endif %}
+    <a href="{% url 'shop:products' %}">بازگشت به لیست محصولات</a>
+{% endblock %}
+

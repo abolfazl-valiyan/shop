@@ -1,0 +1,216 @@
+{#{% extends 'parent/base.html' %}#}
+{#{% block title %}create order{% endblock %}#}
+{##}
+{#{% block content %}#}
+{#    <h2>محصولات انتخاب شده شما</h2>#}
+{#    <ul>#}
+{#    {% for item in cart %}#}
+{#        <li>#}
+{#        {{ item.quantity }} X {{ item.product.name }}#}
+{#        {{ item.total }}#}
+{#        </li>#}
+{#    {% endfor %}#}
+{#    </ul>#}
+{#    <h2>#}
+{#    اطلاعات سفارش را تکمیل کنید#}
+{#    </h2>#}
+{#    <form method="post">#}
+{#    {% csrf_token %}#}
+{#    {{ form.as_p }}#}
+{#    <button type="submit">ثبت</button>#}
+{#    </form>#}
+{#{% endblock %}#}
+{% extends 'parent/base.html' %}
+{% load static %}
+
+{% block title %}ثبت سفارش{% endblock %}
+
+{% block content %}
+
+{#<!-- ========================== -->#}
+{#<!-- بخش محصولات انتخاب‌شده -->#}
+{#<!-- ========================== -->#}
+{#<section class="section trending" style="background-color: #fff; margin-bottom: 120px;">#}
+{#  <div class="container">#}
+{#    <div class="row mb-5">#}
+{#      <div class="col-lg-12 text-center">#}
+{#        <div class="section-heading">#}
+{#          <h3>محصولات انتخاب‌شده شما</h3>#}
+{#        </div>#}
+{#      </div>#}
+{#    </div>#}
+{##}
+{#    <div class="row trending-box">#}
+{#      {% for item in cart %}#}
+{#      <div class="col-lg-3 col-md-6 align-self-center mb-30">#}
+{#        <div class="item">#}
+{#          <div class="thumb">#}
+{#            <a href="{{ item.product.get_absolute_url }}">#}
+{#              {% if item.product.images.first %}#}
+{#                <img src="{{ item.product.images.first.image_file.url }}" alt="{{ item.product.name }}">#}
+{#              {% else %}#}
+{#                <img src="{% static 'images/no-image.jpg' %}" alt="بدون تصویر">#}
+{#              {% endif %}#}
+{#            </a>#}
+{#          </div>#}
+{#          <div class="down-content">#}
+{#            <h4>{{ item.product.name }}</h4>#}
+{#            <p>{{ item.quantity }} × {{ item.price|floatformat:0 }} تومان</p>#}
+{#            <span class="price">جمع: {{ item.total|floatformat:0 }} تومان</span>#}
+{#          </div>#}
+{#        </div>#}
+{#      </div>#}
+{#      {% empty %}#}
+{#      <div class="col-12">#}
+{#        <p class="text-center text-gray-400 mt-5">سبد خرید شما خالی است.</p>#}
+{#      </div>#}
+{#      {% endfor %}#}
+{#    </div>#}
+{#  </div>#}
+{#</section>#}
+{##}
+{#<!-- ========================== -->#}
+{#<!-- فاصله و جداکننده -->#}
+{#<!-- ========================== -->#}
+{#<div style="height: 100px; background: transparent;"></div>#}
+
+<!-- ========================== -->
+<!-- فرم ثبت سفارش -->
+<!-- ========================== -->
+<section class="section contact-page">
+  <div class="container">
+    <div class="row justify-content-center">
+      <div class="col-lg-8">
+        <div class="left-text">
+          <div class="section-heading text-center mb-4">
+            <h3>ثبت سفارش</h3>
+          </div>
+
+          <form id="contact-form" method="post" action="">
+            {% csrf_token %}
+            <div class="row">
+              <div class="col-lg-6">
+                <fieldset>
+                  <input type="text" name="first_name" class="form-control" placeholder="نام..." value="{{ form.first_name.value|default:'' }}" required>
+                </fieldset>
+              </div>
+
+              <div class="col-lg-6">
+                <fieldset>
+                  <input type="text" name="last_name" class="form-control" placeholder="نام خانوادگی..." value="{{ form.last_name.value|default:'' }}" required>
+                </fieldset>
+              </div>
+
+              <div class="col-lg-6">
+                <fieldset>
+                  <input type="tel" name="phone" class="form-control" placeholder="شماره تماس..." value="{{ form.phone.value|default:'' }}" required>
+                </fieldset>
+              </div>
+
+              <div class="col-lg-6">
+                <fieldset>
+                  <input type="text" name="postal_code" class="form-control" placeholder="کد پستی..." value="{{ form.postal_code.value|default:'' }}" required>
+                </fieldset>
+              </div>
+
+              <div class="col-lg-6">
+                <fieldset>
+                  <input type="text" name="province" class="form-control" placeholder="استان..." value="{{ form.province.value|default:'' }}" required>
+                </fieldset>
+              </div>
+
+              <div class="col-lg-6">
+                <fieldset>
+                  <input type="text" name="city" class="form-control" placeholder="شهر..." value="{{ form.city.value|default:'' }}" required>
+                </fieldset>
+              </div>
+
+              <div class="col-lg-12">
+                <fieldset>
+                  <textarea name="address" class="form-control" placeholder="آدرس کامل..." rows="3" required>{{ form.address.value|default:'' }}</textarea>
+                </fieldset>
+              </div>
+
+              {% if form.errors %}
+              <div class="col-lg-12">
+                <div class="alert alert-danger">
+                  {% for field, errors in form.errors.items %}
+                    {{ field }}: {{ errors|join:", " }}
+                  {% endfor %}
+                </div>
+              </div>
+              {% endif %}
+
+              <div class="col-lg-12 text-center">
+                <fieldset>
+                  <button type="submit" id="form-submit" class="main-button">ثبت سفارش</button>
+                </fieldset>
+              </div>
+            </div>
+          </form>
+        </div>
+      </div>
+    </div>
+
+    <div class="row mt-4">
+      <div class="col-lg-12 text-center">
+        <a href="{% url 'cart:cart_detail' %}" class="main-button" style="background-color:#666;">بازگشت به سبد خرید</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<style>
+.contact-page .left-text {
+  border-radius: 25px;
+  padding: 60px;
+  direction: rtl;
+  font-family: 'Shabnam', sans-serif;
+  background: #fff;
+  box-shadow: 0 4px 20px rgba(0,0,0,0.05);
+}
+
+.contact-page .left-text .form-control {
+  width: 100%;
+  height: 50px;
+  border-radius: 25px;
+  padding: 0 20px;
+  background-color: #fff;
+  border: 1px solid #e7e7e7;
+  font-size: 14px;
+  color: #4a4a4a;
+  margin-bottom: 25px;
+  text-align: right;
+  outline: none;
+}
+
+.contact-page .left-text textarea.form-control {
+  height: 130px;
+  resize: vertical;
+  padding: 20px;
+}
+
+.main-button {
+  display: inline-block;
+  background-color: #ee626b;
+  color: #fff;
+  font-size: 15px;
+  font-weight: 500;
+  height: 50px;
+  line-height: 50px;
+  padding: 0 25px;
+  border-radius: 25px;
+  text-transform: uppercase;
+  border: none;
+  cursor: pointer;
+  transition: all 0.3s;
+  text-decoration: none;
+}
+
+.main-button:hover {
+  background-color: #0071f8;
+  color: #fff;
+}
+</style>
+
+{% endblock %}

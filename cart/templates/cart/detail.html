@@ -1,0 +1,341 @@
+{#{% extends 'parent/base.html' %}#}
+{#{% block title %}سبد خرید{% endblock %}#}
+{##}
+{#{% block content %}#}
+{#<h1>سبد خرید</h1>#}
+{##}
+{#{% for item in cart %}#}
+{#<div class="product-item" data-item-id="{{ item.product.id }}">#}
+{#    <a href="{% url 'shop:product_detail' item.product.id item.product.slug %}">#}
+{#        <img src="{{ item.product.images.first.image_file.url }}" style="width: 100px;">#}
+{#    </a>#}
+{#    <h3>#}
+{#        <a href="{% url 'shop:product_detail' item.product.id item.product.slug %}">#}
+{#            نام محصول: {{ item.product.name }}#}
+{#        </a>#}
+{#    </h3>#}
+{##}
+{#    <p>تعداد: <span class="quantity">{{ item.quantity }}</span></p>#}
+{#    <p>قیمت هر محصول: <span>{{ item.price }}</span> تومان</p>#}
+{#    <p>قیمت کل: <span class="item-total">{{ item.price|floatformat:0|add:""|add:item.quantity|floatformat:0 }}</span> تومان</p>#}
+{##}
+{#    <button class="btn-update" data-action="add">+</button>#}
+{#    <button class="btn-update" data-action="decrease">-</button>#}
+{#    <button class="btn-remove">❌ حذف</button>#}
+{#</div>#}
+{#<hr>#}
+{#{% empty %}#}
+{#<p>سبد خرید شما خالی است.</p>#}
+{#{% endfor %}#}
+{##}
+{#<p><strong>قیمت کل: </strong><span id="summary-total">{{ cart.get_total_price }}</span> تومان</p>#}
+{#<p><strong>هزینه ارسال: </strong><span id="post-price">{{ cart.get_post_price }}</span> تومان</p>#}
+{#<p><strong>مبلغ قابل پرداخت: </strong><span id="final-price">{{ cart.get_finale_price }}</span> تومان</p>#}
+{##}
+{#<a href="{% url 'orders:verify-phone' %}">ادامه خرید</a> |#}
+{#<a href="{% url 'shop:products' %}">بازگشت به محصولات</a> |#}
+{#<a href="{% url 'orders:logout' %}">خروج از حساب</a>#}
+{#<script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>#}
+{#<script>#}
+{#$(document).ready(function () {#}
+{#    $('.btn-update').click(function () {#}
+{#        let action = $(this).data('action');#}
+{#        let itemDiv = $(this).closest('.product-item');#}
+{#        let itemId = itemDiv.data('item-id');#}
+{##}
+{#        $.ajax({#}
+{#            url: "{% url 'cart:update_quantity' %}",#}
+{#            type: "POST",#}
+{#            data: {#}
+{#                'item_id': itemId,#}
+{#                'action': action,#}
+{#                'csrfmiddlewaretoken': '{{ csrf_token }}'#}
+{#            },#}
+{#            success: function (response) {#}
+{#                if (response.success) {#}
+{#                    itemDiv.find('.quantity').text(response.quantity);#}
+{#                    itemDiv.find('.item-total').text(response.total + ' تومان');#}
+{#                    $('#cart-count').text(response.item_count);#}
+{#                    $('#cart-total').text(response.total_price + ' تومان');#}
+{#                    $('#summary-total').text(response.total_price);#}
+{#                    $('#final-price').text(response.finale_price);#}
+{#                } else {#}
+{#                    alert("خطا: " + response.error);#}
+{#                }#}
+{#            },#}
+{#            error: function () {#}
+{#                alert("مشکلی در به‌روزرسانی تعداد پیش آمده.");#}
+{#            }#}
+{#        });#}
+{#    });#}
+{##}
+{#    $('.btn-remove').click(function () {#}
+{#        let itemDiv = $(this).closest('.product-item');#}
+{#        let itemId = itemDiv.data('item-id');#}
+{##}
+{#        $.ajax({#}
+{#            url: "{% url 'cart:remove_item' %}",#}
+{#            type: "POST",#}
+{#            data: {#}
+{#                'item_id': itemId,#}
+{#                'csrfmiddlewaretoken': '{{ csrf_token }}'#}
+{#            },#}
+{#            success: function (response) {#}
+{#                if (response.success) {#}
+{#                    itemDiv.remove();#}
+{#                    $('#cart-count').text(response.item_count);#}
+{#                    $('#cart-total').text(response.total_price + ' تومان');#}
+{#                    $('#summary-total').text(response.total_price);#}
+{#                    $('#final-price').text(response.finale_price);#}
+{#                } else {#}
+{#                    alert("خطا در حذف محصول");#}
+{#                }#}
+{#            },#}
+{#            error: function () {#}
+{#                alert("مشکلی در اتصال به سرور رخ داد.");#}
+{#            }#}
+{#        });#}
+{#    });#}
+{#});#}
+{#</script>#}
+{##}
+{#{% endblock %}#}
+{##}
+{% extends 'parent/base.html' %}
+{% load static %}
+{% block title %}سبد خرید{% endblock %}
+{% block content %}
+
+<div class="section trending">
+  <div class="container">
+    <div class="row trending-box">
+
+      {% if cart and cart|length > 0 %}
+        {% for item in cart %}
+        <div class="col-lg-3 col-md-6 align-self-center mb-30 trending-items product-item" data-item-id="{{ item.product.id }}">
+          <div class="item">
+            <div class="thumb">
+              <a href="{% url 'shop:product_detail' item.product.id item.product.slug %}">
+                {% if item.product.images.first %}
+                  <img src="{{ item.product.images.first.image_file.url }}" alt="{{ item.product.name }}">
+                {% else %}
+                  <img src="{% static 'images/no-image.jpg' %}" alt="بدون تصویر">
+                {% endif %}
+              </a>
+              <span class="price">{{ item.price|floatformat:0 }} تومان</span>
+            </div>
+
+            <div class="down-content text-center">
+              <span class="category">{{ item.product.category.name }}</span>
+              <h4>{{ item.product.name }}</h4>
+              <p class="mt-2">تعداد: <span class="quantity fw-bold">{{ item.quantity }}</span></p>
+              <p>قیمت کل: <span class="item-total fw-bold">{{ item.price|floatformat:0|add:""|add:item.quantity|floatformat:0 }}</span> تومان</p>
+
+              <!-- دکمه‌های کنترل -->
+              <div class="d-flex justify-content-center gap-2 mt-3 flex-wrap">
+                <button class="main-border-button small-btn btn-update" data-action="add">+</button>
+                <button class="main-border-button small-btn btn-update" data-action="decrease">−</button>
+                <button class="main-button small-btn btn-remove">حذف</button>
+              </div>
+            </div>
+          </div>
+        </div>
+        {% endfor %}
+      {% else %}
+          <div class="text-center my-5 py-5" >
+            <p class="text-gray-400 fs-5" style="margin-top: -150px;">🛒 سبد خرید شما خالی است.</p>
+          </div>
+      {% endif %}
+
+    </div>
+
+    <!-- جمع کل فقط وقتی سبد خرید پره -->
+    <div class="row mt-5">
+      <div class="col-lg-6 offset-lg-3 text-center">
+        <div class="border p-4 rounded bg-light">
+          <p><strong>جمع کل:</strong> <span id="summary-total">{{ cart.get_total_price }}</span> تومان</p>
+          <p><strong>هزینه ارسال:</strong> <span id="post-price">{{ cart.get_post_price }}</span> تومان</p>
+          <p><strong>مبلغ نهایی:</strong> <span id="final-price">{{ cart.get_finale_price }}</span> تومان</p>
+                {% if cart and cart|length > 0 %}
+
+                    <a href="{% url 'orders:create-order' %}" class="main-button">ادامه خرید</a>
+                {% endif %}
+
+        </div>
+      </div>
+    </div>
+
+    <!-- دکمه‌های پایین صفحه (همیشه نمایش داده شوند) -->
+    <div class="row mt-4">
+      <div class="col-lg-6 offset-lg-3 text-center">
+        <div class="d-flex justify-content-center gap-3 flex-wrap">
+          <a href="{% url 'shop:products' %}" class="main-button">بازگشت به محصولات</a>
+          <a href="{% url 'orders:orders-list' %}" class="main-button">لیست سفارش‌ها</a>
+          <a href="{% url 'orders:logout' %}" class="main-button">خروج از حساب</a>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</div>
+
+<!-- jQuery -->
+<script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+
+<script>
+$(document).ready(function () {
+    $('.btn-update').click(function () {
+        let action = $(this).data('action');
+        let itemDiv = $(this).closest('.product-item');
+        let itemId = itemDiv.data('item-id');
+
+        $.ajax({
+            url: "{% url 'cart:update_quantity' %}",
+            type: "POST",
+            data: {
+                'item_id': itemId,
+                'action': action,
+                'csrfmiddlewaretoken': '{{ csrf_token }}'
+            },
+            success: function (response) {
+                if (response.success) {
+                    itemDiv.find('.quantity').text(response.quantity);
+                    itemDiv.find('.item-total').text(response.total );
+                    $('#summary-total').text(response.total_price);
+                    $('#final-price').text(response.finale_price);
+                } else {
+                    alert("خطا: " + response.error);
+                }
+            },
+            error: function () {
+                alert("مشکلی در به‌روزرسانی تعداد پیش آمده.");
+            }
+        });
+    });
+
+    $('.btn-remove').click(function () {
+        let itemDiv = $(this).closest('.product-item');
+        let itemId = itemDiv.data('item-id');
+
+        $.ajax({
+            url: "{% url 'cart:remove_item' %}",
+            type: "POST",
+            data: {
+                'item_id': itemId,
+                'csrfmiddlewaretoken': '{{ csrf_token }}'
+            },
+            success: function (response) {
+                if (response.success) {
+                    itemDiv.remove();
+                    $('#summary-total').text(response.total_price);
+                    $('#final-price').text(response.finale_price);
+                      Swal.fire({
+                        icon: 'success',
+                        title: 'با موفقیت حذف شد!',
+                        text: 'محصول از سبد خرید شما حذف شد',
+                        showConfirmButton: false,
+                        timer: 2000,
+                        toast: true,
+                        position: 'top-start',
+                      });
+                } else {
+                    Swal.fire({
+                      icon: 'error',
+                      title: 'خطا',
+                      text: 'خطا در حذف محصول.',
+                      confirmButtonText: 'باشه',
+                      confirmButtonColor: '#e74c3c',
+                    });
+
+                }
+            },
+            error: function () {
+                alert("مشکلی در اتصال به سرور رخ داد.");
+            }
+        });
+    });
+});
+</script>
+<style>
+
+.main-button,
+.main-border-button {
+  display: inline-flex !important;
+  align-items: center;
+  justify-content: center;
+  border: none;
+  border-radius: 25px;
+  font-size: 14px;
+  font-weight: 600;
+  text-transform: uppercase;
+  padding: 10px 25px;
+  cursor: pointer;
+  transition: all .3s;
+  text-decoration: none;
+  white-space: nowrap;
+}
+
+.main-button {
+  background-color: #ee626b;
+  color: #fff;
+}
+
+.main-button:hover {
+  background-color: #0071f8;
+  color: #fff;
+}
+
+
+.main-border-button {
+  background-color: transparent;
+  color: #0071f8;
+  border: 2px solid #0071f8;
+}
+
+.main-border-button:hover {
+  background-color: #0071f8;
+  color: #fff;
+}
+
+
+.small-btn {
+  padding: 6px 14px !important;
+  font-size: 14px;
+  border-radius: 20px;
+  min-width: 44px;
+  line-height: 1;
+}
+
+
+.btn-remove {
+  background-color: #f44336 !important;
+  color: #fff !important;
+  border: none !important;
+}
+
+.btn-remove:hover {
+  opacity: 0.9;
+}
+
+
+.btn-update {
+  background-color: #0071f8 !important;
+  color: #fff !important;
+  border: none !important;
+}
+
+.btn-update:hover {
+  background-color: #005cd3 !important;
+}
+
+.d-flex .main-button,
+.d-flex .main-border-button,
+.d-flex .small-btn {
+  display: inline-flex !important;
+  align-items: center;
+  justify-content: center;
+}
+</style>
+
+
+{% endblock %}

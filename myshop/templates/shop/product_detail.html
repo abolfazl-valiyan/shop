@@ -1,0 +1,264 @@
+{#{% extends 'parent/base.html' %}#}
+{#{% load static %}#}
+{##}
+{#{% block title %}جزئیات محصول{% endblock %}#}
+{##}
+{#{% block head %}#}
+{#<link rel="stylesheet" href="{% static 'css/product_detail.css' %}">#}
+{#{% endblock %}#}
+{##}
+{#{% block content %}#}
+{#<div class="product-detail-page">#}
+{##}
+{#    <!-- تیتر صفحه -->#}
+{#    <h1>جزئیات محصول</h1>#}
+{#    <h2>{{ product.name }}</h2>#}
+{##}
+{#    <p>دسته بندی: {{ product.category }}</p>#}
+{#    <p>موجودی: {{ product.inventory }}</p>#}
+{##}
+{#    <!-- ویژگی‌ها -->#}
+{#    <ul class="product-features">#}
+{#        {% for f in product.features.all %}#}
+{#            <li>{{ f.name }}: {{ f.value }}</li>#}
+{#        {% endfor %}#}
+{#    </ul>#}
+{##}
+{#    <!-- قیمت‌ها -->#}
+{#    <span class="product-price">قیمت: {{ product.price }} تومان</span><br>#}
+{#    {% if product.new_price %}#}
+{#        <span class="product-new-price">قیمت پس از تخفیف: {{ product.new_price }} تومان</span>#}
+{#    {% endif %}#}
+{##}
+{#    <!-- تصاویر محصول -->#}
+{#    <div class="product-detail">#}
+{#        {% for img in product.images.all %}#}
+{#            <img src="{{ img.image_file.url }}" alt="{{ product.name }}">#}
+{#        {% endfor %}#}
+{#    </div>#}
+{##}
+{#    <!-- دکمه افزودن به سبد خرید -->#}
+{#    <button class="cart_button">افزودن به سبد خرید</button>#}
+{##}
+{#    <hr>#}
+{##}
+{#    <!-- محصولات مرتبط -->#}
+{#    <h3>محصولات مرتبط</h3>#}
+{#    <div class="related-products">#}
+{#        {% for related in related_products %}#}
+{#            <div class="related-item">#}
+{#                <a href="{{ related.get_absolute_url }}">{{ related.name }}</a>#}
+{#                {% if related.images.first %}#}
+{#                    <img src="{{ related.images.first.image_file.url }}" alt="{{ related.name }}">#}
+{#                {% endif %}#}
+{#                <p>قیمت: {{ related.new_price|default:related.price }} تومان</p>#}
+{#            </div>#}
+{#        {% empty %}#}
+{#            <p>محصول مرتبطی یافت نشد.</p>#}
+{#        {% endfor %}#}
+{#    </div>#}
+{##}
+{#</div>#}
+{##}
+{#    <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>#}
+{#    <script>#}
+{#    $(document).ready(function () {#}
+{#        $('.cart_button').click(function () {#}
+{#            let productId = "{{ product.id }}";#}
+{#            $.ajax({#}
+{#                url: `/cart/add/${productId}/`,#}
+{#                method: "POST",#}
+{#                data: {#}
+{#                    csrfmiddlewaretoken: "{{ csrf_token }}"#}
+{#                },#}
+{#                success: function (response) {#}
+{#                    if (response.item_count !== undefined) {#}
+{#                        alert("محصول با موفقیت به سبد خرید اضافه شد!");#}
+{#                        $('#cart-count').text(response.item_count);#}
+{#                        $('#cart-total').text(response.total_price + ' تومان');#}
+{#                    } else if (response.error) {#}
+{#                        alert(response.error);#}
+{#                    }#}
+{#                },#}
+{#                error: function (xhr, status, error) {#}
+{#                    alert("خطا در ارتباط با سرور!");#}
+{#                    console.error(error);#}
+{#                }#}
+{#            });#}
+{#        });#}
+{#    });#}
+{#    </script>#}
+{#{% endblock %}#}
+{% extends 'parent/base.html' %}
+{% load static %}
+
+{% block title %}{{ product.name }}{% endblock %}
+
+{% block head %}
+
+{% endblock %}
+
+{% block content %}
+
+
+<!-- بخش اصلی جزئیات محصول -->
+<div class="single-product section">
+  <div class="container">
+    <div class="row">
+      <!-- تصویر محصول -->
+      <div class="col-lg-6">
+        <div class="left-image">
+          {% if product.images.first %}
+            <img src="{{ product.images.first.image_file.url }}" alt="{{ product.name }}">
+          {% else %}
+            <img src="{% static 'images/no-image.jpg' %}" alt="بدون تصویر">
+          {% endif %}
+        </div>
+      </div>
+
+      <!-- اطلاعات محصول -->
+      <div class="col-lg-6 align-self-center">
+        <h4>{{ product.name }}</h4>
+
+        {% if product.off %}
+          <span class="price"><em>{{ product.price }} تومان</em> {{ product.new_price }} تومان</span>
+        {% else %}
+          <span class="price">{{ product.price }} تومان</span>
+        {% endif %}
+
+        <p>{{ product.description|truncatechars:400 }}</p>
+        {% if user.is_authenticated %}
+            <form id="add-to-cart-form">
+                <button type="button" class="cart_button"><i class="fa fa-shopping-bag"></i> افزودن به سبد خرید</button>
+            </form>
+        {% else %}
+            <form id="add-to-cart-form">
+        <button type="button" class="cart_button" data-login="true"><i class="fa fa-shopping-bag"></i> افزودن به سبد خرید</button>
+            </form>
+        {% endif %}
+
+
+
+        <ul>
+          <li><span>موجودی :</span> {{ product.inventory }}</li>
+          <li><span>دسته‌بندی:</span> <a href="{{ product.category.get_absolute_url }}">{{ product.category.name }}</a></li>
+          {% for f in product.features.all %}
+            <li><span>{{ f.name }}:</span> {{ f.value }}</li>
+          {% endfor %}
+        </ul>
+      </div>
+
+      <div class="col-lg-12">
+        <div class="sep"></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- تب توضیحات -->
+<div class="more-info">
+  <div class="container">
+    <div class="row">
+      <div class="col-lg-12">
+        <div class="tabs-content">
+          <div class="row">
+            <div class="nav-wrapper">
+              <ul class="nav nav-tabs" role="tablist">
+                <li class="nav-item" role="presentation">
+                  <button class="nav-link active" id="description-tab" data-bs-toggle="tab" data-bs-target="#description" type="button">توضیحات</button>
+                </li>
+              </ul>
+            </div>
+
+            <div class="tab-content">
+              <div class="tab-pane fade show active" id="description">
+                <p>{{ product.description }}</p>
+              </div>
+            </div>
+
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- محصولات مرتبط -->
+<div class="section categories related-games">
+  <div class="container">
+    <div class="row">
+      <div class="col-lg-6">
+        <div class="section-heading">
+          <h6>{{ product.category.name }}</h6>
+          <h2>محصولات مرتبط</h2>
+        </div>
+      </div>
+      <div class="col-lg-6">
+        <div class="main-button">
+          <a href="{{ product.category.get_absolute_url }}">مشاهده همه</a>
+        </div>
+      </div>
+    </div>
+
+    <div class="row">
+      {% for related in related_products %}
+        <div class="col-lg-3 col-md-4 col-sm-6 mb-4">
+          <div class="item text-center">
+            <h4 class="mt-2">{{ related.name }}</h4>
+            <div class="thumb">
+              <a href="{{ related.get_absolute_url }}">
+                {% if related.images.first %}
+                  <img src="{{ related.images.first.image_file.url }}" alt="{{ related.name }}" class="img-fluid rounded shadow-sm">
+                {% else %}
+                  <img src="{% static 'images/no-image.jpg' %}" alt="بدون تصویر" class="img-fluid rounded shadow-sm">
+                {% endif %}
+              </a>
+            </div>
+            <p class="mt-2 text-muted">{{ related.new_price|default:related.price }} تومان</p>
+          </div>
+        </div>
+      {% empty %}
+        <p class="text-center mt-3">محصول مرتبطی یافت نشد.</p>
+      {% endfor %}
+    </div>
+  </div>
+</div>
+
+<script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+<script>
+$(document).ready(function () {
+  $('.cart_button').click(function () {
+
+    {% if user.is_authenticated %}
+      $.ajax({
+        url: `/cart/add/{{ product.id }}/`,
+        method: "POST",
+        data: {
+          csrfmiddlewaretoken: "{{ csrf_token }}"
+        },
+        success: function (response) {
+
+          Swal.fire({
+            icon: 'success',
+            title: 'با موفقیت اضافه شد!',
+            text: 'محصول به سبد خرید شما اضافه شد 🎁',
+            showConfirmButton: false,
+            timer: 2000,
+            toast: true,
+            position: 'top-start',
+          });
+
+          $('#cart-count').text(response.item_count);
+          $('#cart-total').text(response.total_price + ' تومان');
+        }
+      });
+
+    {% else %}
+      window.location.href = "{% url 'orders:verify-phone' %}?next={{ request.path }}";
+    {% endif %}
+
+  });
+});
+</script>
+
+{% endblock %}

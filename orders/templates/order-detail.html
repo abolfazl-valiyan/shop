@@ -1,0 +1,99 @@
+{#{% extends 'parent/base.html' %}#}
+{#{% block title %}order detail{% endblock %}#}
+{##}
+{#{% block content %}#}
+{#    {% for item in order.items.all %}#}
+{#        {{ item.product.name }}#}
+{#        {{ item.quantity }}#}
+{#        {{ item.price }}#}
+{#        <br>#}
+{#    {% endfor %}#}
+{#    <br><br>#}
+{#    {{ order.created}}#}
+{#    {{ order.address }}#}
+{#{% endblock %}#}
+{##}
+{##}
+{% extends 'parent/base.html' %}
+{% load static %}
+
+{% block title %}جزئیات سفارش{% endblock %}
+
+{% block content %}
+<!-- Start Order Details Section -->
+<section class="section">
+  <div class="container">
+    <div class="section-heading text-center mb-6">
+      <h2 class="text-2xl font-bold text-[#0071f8]">جزئیات سفارش شماره {{ order.id }}</h2>
+    </div>
+
+    <div class="table-responsive">
+      <table class="table table-bordered text-center" style="width:100%; border-collapse: collapse;">
+        <thead style="background-color: #0071f8; color: #fff;">
+          <tr>
+            <th style="padding: 12px;">محصول</th>
+            <th style="padding: 12px;">تعداد</th>
+            <th style="padding: 12px;">قیمت واحد</th>
+            <th style="padding: 12px;">قیمت کل</th>
+          </tr>
+        </thead>
+        <tbody>
+          {% for item in order.items.all %}
+          <tr style="background-color: #f9f9f9; border-bottom: 1px solid #eee;">
+            <td style="padding: 10px;">{{ item.product.name }}</td>
+            <td style="padding: 10px;">{{ item.quantity }}</td>
+            <td style="padding: 10px;">{{ item.price|floatformat:0 }} تومان</td>
+            <td style="padding: 10px;">{{ item.get_cost|floatformat:0 }} تومان</td>
+          </tr>
+          {% empty %}
+          <tr>
+            <td colspan="4" style="padding: 20px; color: #999;">هیچ آیتمی در این سفارش وجود ندارد.</td>
+          </tr>
+          {% endfor %}
+        </tbody>
+      </table>
+    </div>
+
+    <div class="order-info mt-8 p-4 bg-[#f1f1f1] rounded-xl">
+      <h4 class="font-semibold text-[#0071f8] mb-2">اطلاعات سفارش</h4>
+      <p><strong>تاریخ ثبت:</strong> {{ order.created|date:"Y/m/d H:i" }}</p>
+      <p><strong>آدرس:</strong> {{ order.address }}</p>
+      {% if order.paid %}
+      <p><strong>وضعیت پرداخت:</strong>
+        <span class="main-button" style="padding: 4px 12px; font-size: 12px;">موفق</span>
+      </p>
+      {% else %}
+      <p><strong>وضعیت پرداخت:</strong>
+        <span class="main-border-button" style="padding: 4px 12px; font-size: 12px;">ناموفق</span>
+      </p>
+      {% endif %}
+    </div>
+
+    <div class="text-center mt-8">
+      <a href="{% url 'orders:orders-list' %}" class="main-button" style="padding: 10px 25px; font-size: 14px;">
+        بازگشت به لیست سفارش‌ها
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- استایل مخصوص دکمه‌ها (در صورت نیاز به اطمینان از هماهنگی کامل) -->
+<style>
+.main-button {
+  display: inline-block;
+  background-color: #ee626b;
+  color: #fff !important;
+  border: none;
+  border-radius: 25px;
+  font-size: 14px;
+  font-weight: 600;
+  text-transform: uppercase;
+  padding: 10px 25px;
+  transition: all 0.3s ease;
+}
+.main-button:hover {
+  background-color: #0071f8;
+  color: #fff;
+}
+</style>
+{% endblock %}

@@ -1,0 +1,106 @@
+{#{% extends 'parent/base.html' %}#}
+{#{% block title %}order lists{% endblock %}#}
+{##}
+{#{% block content %}#}
+{#    <h1>لیست سفارش ها#}
+{#    </h1>#}
+{#    <table>#}
+{#    <thead>#}
+{#    <tr>#}
+{#        <th>شماره سفارش</th>#}
+{#        <th>تاریخ سفارش</th>#}
+{#        <th>وضعیت سفارش</th>#}
+{#    </tr>#}
+{#    </thead>#}
+{#    <tbody>#}
+{#    {% for order in orders %}#}
+{#        <tr>#}
+{#        <td><a href="{% url 'orders:order-details' order.id  %}">{{ order.id }}</a></td>#}
+{#        <td>{{ order.created }}</td>#}
+{#        {% if order.paid %}#}
+{#            <td>موفق</td>#}
+{#        {% else %}#}
+{#            <td>ناموفق</td>#}
+{#        {% endif %}#}
+{#        </tr>#}
+{#    {% endfor %}#}
+{#    </tbody>#}
+{#    </table>#}
+{#{% endblock %}#}
+{##}
+{% extends 'parent/base.html' %}
+{% load static %}
+
+{% block title %}لیست سفارش‌ها{% endblock %}
+
+{% block content %}
+<!-- Start Orders Section -->
+<section class="section">
+  <div class="container">
+    <div class="section-heading text-center mb-5">
+      <h2 class="text-2xl font-bold text-[#0071f8]">لیست سفارش‌ها</h2>
+    </div>
+
+    <div class="table-responsive">
+      <table class="table table-bordered text-center" style="width:100%; border-collapse: collapse;">
+        <thead style="background-color: #0071f8; color: #fff;">
+          <tr>
+            <th style="padding: 12px;">شماره سفارش</th>
+            <th style="padding: 12px;">تاریخ سفارش</th>
+            <th style="padding: 12px;">وضعیت سفارش</th>
+          </tr>
+        </thead>
+        <tbody>
+          {% for order in orders %}
+          <tr style="background-color: #f9f9f9; border-bottom: 1px solid #eee;">
+            <td style="padding: 10px;">
+              <a href="{% url 'orders:order-details' order.id %}" class="text-[#0071f8] font-semibold hover:underline">
+                {{ order.id }}
+              </a>
+            </td>
+            <td style="padding: 10px;">{{ order.created|date:"Y/m/d H:i" }}</td>
+            <td style="padding: 10px;">
+              {% if order.paid %}
+                <span class="main-button" style="padding: 4px 12px; font-size: 12px;">موفق</span>
+              {% else %}
+                <span class="main-border-button" style="padding: 4px 12px; font-size: 12px;">ناموفق</span>
+              {% endif %}
+            </td>
+          </tr>
+          {% empty %}
+          <tr>
+            <td colspan="3" style="padding: 20px; color: #999;">هیچ سفارشی ثبت نشده است.</td>
+          </tr>
+          {% endfor %}
+        </tbody>
+      </table>
+    </div>
+      <div class="text-center mt-8">
+        <a href="{% url 'shop:product_list' %}" class="main-button" style="padding: 10px 25px; font-size: 14px;">
+        بازگشت به فروشگاه
+      </a>
+    </div>
+
+
+  </div>
+</section>
+<style>
+.main-button {
+  display: inline-block;
+  background-color: #ee626b;
+  color: #fff !important;
+  border: none;
+  border-radius: 25px;
+  font-size: 14px;
+  font-weight: 600;
+  text-transform: uppercase;
+  padding: 10px 25px;
+  transition: all 0.3s ease;
+}
+.main-button:hover {
+  background-color: #0071f8;
+  color: #fff;
+}
+</style>
+<!-- End Orders Section -->
+{% endblock %}
