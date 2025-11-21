@@ -1,15 +1,14 @@
 *.py linguist-language=Python
-manage.py linguist-language=Python
-*.html linguist-language=HTML
-*.htm linguist-language=HTML
-templates/** linguist-language=HTML
-*.jinja linguist-language=HTML
+*.html linguist-language=Python
+*.htm linguist-language=Python
+templates/** linguist-language=Python
 
 static/**/*.* !linguist-vendored
 assets/**/*.* !linguist-vendored
 
 node_modules/** linguist-vendored
 venv/** linguist-vendored
+env/** linguist-vendored
 __pycache__/** linguist-vendored
 *.pyc linguist-vendored
 db.sqlite3 linguist-vendored
