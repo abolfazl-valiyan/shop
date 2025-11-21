@@ -5,7 +5,7 @@ manage.py linguist-language=Python
 wsgi.py linguist-language=Python
 asgi.py linguist-language=Python
 
-*.html linguist-language=Python
+
 
 
 static/**/*.* !linguist-vendored
