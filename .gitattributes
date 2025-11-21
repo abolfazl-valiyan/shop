@@ -1,11 +1,12 @@
 *.py linguist-language=Python
-*.html linguist-language=Python
-*.htm linguist-language=Python
-templates/** linguist-language=Python
-
-static/**/*.* !linguist-vendored
-assets/**/*.* !linguist-vendored
-
+*.html linguist-language=HTML
+*.htm linguist-language=HTML
+templates/** linguist-language=HTML
+static/**/*.css linguist-language=CSS
+static/**/*.scss linguist-language=SCSS
+static/**/*.js linguist-language=JavaScript
+assets/**/*.js linguist-language=JavaScript
+assets/**/*.css linguist-language=CSS
 node_modules/** linguist-vendored
 venv/** linguist-vendored
 env/** linguist-vendored
