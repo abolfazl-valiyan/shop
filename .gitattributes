@@ -1,12 +1,34 @@
+# =============================================================================
+# درست کردن درصد زبان در گیت‌هاب برای پروژه Django
+# هدف: Python بشه زبان اصلی (بالای ۷۰-۹۰%) ولی HTML/CSS/JS هم نمایش داده بشن
+# =============================================================================
 
+# همه فایل‌های پایتون رو حتماً Python حساب کن
 *.py linguist-language=Python
 
-static/js/* linguist-vendored
-assets/js/* linguist-vendored
-node_modules/* linguist-vendored=false linguist-detectable=false
+# فایل‌های مهم پایتون (مثل manage.py) رو قوی‌تر وزن بده
+manage.py linguist-language=Python
+wsgi.py linguist-language=Python
+asgi.py linguist-language=Python
 
+# قالب‌های Django رو به عنوان Python حساب کن (این خیلی مهمه! درصد پایتون رو می‌بره بالا)
 *.html linguist-language=Python
 
-*.html linguist-documentation=false
+# اگر نمی‌خوای خیلی افراطی بشه و HTML هم یه کم درصد داشته باشه، خط بالا رو کامنت کن
+# و به جاش این رو بذار (HTML یه کم درصد می‌گیره ولی Python هنوز غالبه):
+# *.html linguist-language=HTML
 
-manage.py linguist-language=Python
+# فایل‌های استاتیک جاوااسکریپت و CSS رو vendored نکن (یعنی نشون بده) ولی وزن کمتری داشته باشن
+static/**/*.* !linguist-vendored
+assets/**/*.* !linguist-vendored
+
+# اگر node_modules یا فایل‌های بیلد شده داری، کامل مخفی کن
+node_modules/** linguist-vendored
+venv/** linguist-vendored
+env/** linguist-vendored
+__pycache__/** linguist-vendored
+*.pyc linguist-vendored
+
+# db.sqlite3 و فایل‌های بزرگ غیرکد رو هم مخفی کن
+db.sqlite3 linguist-vendored
+media/**/* linguist-vendored
