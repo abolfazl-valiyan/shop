@@ -1,2 +1,8 @@
-static/* linguist-vendored
-media/* linguist-vendored
+*.html linguist-language=Python
+*.css linguist-language=Python
+*.js linguist-language=Python
+*.json linguist-language=Python
+*.txt linguist-language=Python
+*.svg linguist-language=Python
+*.png linguist-language=Python
+*.jpg linguist-language=Python
