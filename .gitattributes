@@ -1,2 +1,7 @@
 static/* linguist-vendored
 media/* linguist-vendored
+
+templates/* linguist-vendored
+**/templates/* linguist-vendored
+
+**/migrations/* linguist-vendored
