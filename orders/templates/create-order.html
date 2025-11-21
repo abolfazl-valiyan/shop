@@ -1,25 +1,3 @@
-{#{% extends 'parent/base.html' %}#}
-{#{% block title %}create order{% endblock %}#}
-{##}
-{#{% block content %}#}
-{#    <h2>محصولات انتخاب شده شما</h2>#}
-{#    <ul>#}
-{#    {% for item in cart %}#}
-{#        <li>#}
-{#        {{ item.quantity }} X {{ item.product.name }}#}
-{#        {{ item.total }}#}
-{#        </li>#}
-{#    {% endfor %}#}
-{#    </ul>#}
-{#    <h2>#}
-{#    اطلاعات سفارش را تکمیل کنید#}
-{#    </h2>#}
-{#    <form method="post">#}
-{#    {% csrf_token %}#}
-{#    {{ form.as_p }}#}
-{#    <button type="submit">ثبت</button>#}
-{#    </form>#}
-{#{% endblock %}#}
 {% extends 'parent/base.html' %}
 {% load static %}
 
@@ -27,56 +5,7 @@
 
 {% block content %}
 
-{#<!-- ========================== -->#}
-{#<!-- بخش محصولات انتخاب‌شده -->#}
-{#<!-- ========================== -->#}
-{#<section class="section trending" style="background-color: #fff; margin-bottom: 120px;">#}
-{#  <div class="container">#}
-{#    <div class="row mb-5">#}
-{#      <div class="col-lg-12 text-center">#}
-{#        <div class="section-heading">#}
-{#          <h3>محصولات انتخاب‌شده شما</h3>#}
-{#        </div>#}
-{#      </div>#}
-{#    </div>#}
-{##}
-{#    <div class="row trending-box">#}
-{#      {% for item in cart %}#}
-{#      <div class="col-lg-3 col-md-6 align-self-center mb-30">#}
-{#        <div class="item">#}
-{#          <div class="thumb">#}
-{#            <a href="{{ item.product.get_absolute_url }}">#}
-{#              {% if item.product.images.first %}#}
-{#                <img src="{{ item.product.images.first.image_file.url }}" alt="{{ item.product.name }}">#}
-{#              {% else %}#}
-{#                <img src="{% static 'images/no-image.jpg' %}" alt="بدون تصویر">#}
-{#              {% endif %}#}
-{#            </a>#}
-{#          </div>#}
-{#          <div class="down-content">#}
-{#            <h4>{{ item.product.name }}</h4>#}
-{#            <p>{{ item.quantity }} × {{ item.price|floatformat:0 }} تومان</p>#}
-{#            <span class="price">جمع: {{ item.total|floatformat:0 }} تومان</span>#}
-{#          </div>#}
-{#        </div>#}
-{#      </div>#}
-{#      {% empty %}#}
-{#      <div class="col-12">#}
-{#        <p class="text-center text-gray-400 mt-5">سبد خرید شما خالی است.</p>#}
-{#      </div>#}
-{#      {% endfor %}#}
-{#    </div>#}
-{#  </div>#}
-{#</section>#}
-{##}
-{#<!-- ========================== -->#}
-{#<!-- فاصله و جداکننده -->#}
-{#<!-- ========================== -->#}
-{#<div style="height: 100px; background: transparent;"></div>#}
 
-<!-- ========================== -->
-<!-- فرم ثبت سفارش -->
-<!-- ========================== -->
 <section class="section contact-page">
   <div class="container">
     <div class="row justify-content-center">

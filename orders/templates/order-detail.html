@@ -1,26 +1,9 @@
-{#{% extends 'parent/base.html' %}#}
-{#{% block title %}order detail{% endblock %}#}
-{##}
-{#{% block content %}#}
-{#    {% for item in order.items.all %}#}
-{#        {{ item.product.name }}#}
-{#        {{ item.quantity }}#}
-{#        {{ item.price }}#}
-{#        <br>#}
-{#    {% endfor %}#}
-{#    <br><br>#}
-{#    {{ order.created}}#}
-{#    {{ order.address }}#}
-{#{% endblock %}#}
-{##}
-{##}
 {% extends 'parent/base.html' %}
 {% load static %}
 
 {% block title %}جزئیات سفارش{% endblock %}
 
 {% block content %}
-<!-- Start Order Details Section -->
 <section class="section">
   <div class="container">
     <div class="section-heading text-center mb-6">
@@ -77,7 +60,6 @@
   </div>
 </section>
 
-<!-- استایل مخصوص دکمه‌ها (در صورت نیاز به اطمینان از هماهنگی کامل) -->
 <style>
 .main-button {
   display: inline-block;

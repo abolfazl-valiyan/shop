@@ -1,111 +1,16 @@
-{#{% extends 'parent/base.html' %}#}
-{#{% load static %}#}
-{##}
-{#{% block title %}جزئیات محصول{% endblock %}#}
-{##}
-{#{% block head %}#}
-{#<link rel="stylesheet" href="{% static 'css/product_detail.css' %}">#}
-{#{% endblock %}#}
-{##}
-{#{% block content %}#}
-{#<div class="product-detail-page">#}
-{##}
-{#    <!-- تیتر صفحه -->#}
-{#    <h1>جزئیات محصول</h1>#}
-{#    <h2>{{ product.name }}</h2>#}
-{##}
-{#    <p>دسته بندی: {{ product.category }}</p>#}
-{#    <p>موجودی: {{ product.inventory }}</p>#}
-{##}
-{#    <!-- ویژگی‌ها -->#}
-{#    <ul class="product-features">#}
-{#        {% for f in product.features.all %}#}
-{#            <li>{{ f.name }}: {{ f.value }}</li>#}
-{#        {% endfor %}#}
-{#    </ul>#}
-{##}
-{#    <!-- قیمت‌ها -->#}
-{#    <span class="product-price">قیمت: {{ product.price }} تومان</span><br>#}
-{#    {% if product.new_price %}#}
-{#        <span class="product-new-price">قیمت پس از تخفیف: {{ product.new_price }} تومان</span>#}
-{#    {% endif %}#}
-{##}
-{#    <!-- تصاویر محصول -->#}
-{#    <div class="product-detail">#}
-{#        {% for img in product.images.all %}#}
-{#            <img src="{{ img.image_file.url }}" alt="{{ product.name }}">#}
-{#        {% endfor %}#}
-{#    </div>#}
-{##}
-{#    <!-- دکمه افزودن به سبد خرید -->#}
-{#    <button class="cart_button">افزودن به سبد خرید</button>#}
-{##}
-{#    <hr>#}
-{##}
-{#    <!-- محصولات مرتبط -->#}
-{#    <h3>محصولات مرتبط</h3>#}
-{#    <div class="related-products">#}
-{#        {% for related in related_products %}#}
-{#            <div class="related-item">#}
-{#                <a href="{{ related.get_absolute_url }}">{{ related.name }}</a>#}
-{#                {% if related.images.first %}#}
-{#                    <img src="{{ related.images.first.image_file.url }}" alt="{{ related.name }}">#}
-{#                {% endif %}#}
-{#                <p>قیمت: {{ related.new_price|default:related.price }} تومان</p>#}
-{#            </div>#}
-{#        {% empty %}#}
-{#            <p>محصول مرتبطی یافت نشد.</p>#}
-{#        {% endfor %}#}
-{#    </div>#}
-{##}
-{#</div>#}
-{##}
-{#    <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>#}
-{#    <script>#}
-{#    $(document).ready(function () {#}
-{#        $('.cart_button').click(function () {#}
-{#            let productId = "{{ product.id }}";#}
-{#            $.ajax({#}
-{#                url: `/cart/add/${productId}/`,#}
-{#                method: "POST",#}
-{#                data: {#}
-{#                    csrfmiddlewaretoken: "{{ csrf_token }}"#}
-{#                },#}
-{#                success: function (response) {#}
-{#                    if (response.item_count !== undefined) {#}
-{#                        alert("محصول با موفقیت به سبد خرید اضافه شد!");#}
-{#                        $('#cart-count').text(response.item_count);#}
-{#                        $('#cart-total').text(response.total_price + ' تومان');#}
-{#                    } else if (response.error) {#}
-{#                        alert(response.error);#}
-{#                    }#}
-{#                },#}
-{#                error: function (xhr, status, error) {#}
-{#                    alert("خطا در ارتباط با سرور!");#}
-{#                    console.error(error);#}
-{#                }#}
-{#            });#}
-{#        });#}
-{#    });#}
-{#    </script>#}
-{#{% endblock %}#}
 {% extends 'parent/base.html' %}
 {% load static %}
 
 {% block title %}{{ product.name }}{% endblock %}
 
-{% block head %}
 
-{% endblock %}
 
 {% block content %}
 
 
-<!-- بخش اصلی جزئیات محصول -->
 <div class="single-product section">
   <div class="container">
     <div class="row">
-      <!-- تصویر محصول -->
       <div class="col-lg-6">
         <div class="left-image">
           {% if product.images.first %}
@@ -116,7 +21,6 @@
         </div>
       </div>
 
-      <!-- اطلاعات محصول -->
       <div class="col-lg-6 align-self-center">
         <h4>{{ product.name }}</h4>
 
@@ -155,7 +59,6 @@
   </div>
 </div>
 
-<!-- تب توضیحات -->
 <div class="more-info">
   <div class="container">
     <div class="row">
@@ -183,7 +86,6 @@
   </div>
 </div>
 
-<!-- محصولات مرتبط -->
 <div class="section categories related-games">
   <div class="container">
     <div class="row">
@@ -210,7 +112,7 @@
                 {% if related.images.first %}
                   <img src="{{ related.images.first.image_file.url }}" alt="{{ related.name }}" class="img-fluid rounded shadow-sm">
                 {% else %}
-                  <img src="{% static 'images/no-image.jpg' %}" alt="بدون تصویر" class="img-fluid rounded shadow-sm">
+                    <img src="{% static 'images/no-image.jpg' %}" alt="بدون تصویر">
                 {% endif %}
               </a>
             </div>

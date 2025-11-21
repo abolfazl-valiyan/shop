@@ -1,106 +1,3 @@
-{#{% extends 'parent/base.html' %}#}
-{#{% block title %}سبد خرید{% endblock %}#}
-{##}
-{#{% block content %}#}
-{#<h1>سبد خرید</h1>#}
-{##}
-{#{% for item in cart %}#}
-{#<div class="product-item" data-item-id="{{ item.product.id }}">#}
-{#    <a href="{% url 'shop:product_detail' item.product.id item.product.slug %}">#}
-{#        <img src="{{ item.product.images.first.image_file.url }}" style="width: 100px;">#}
-{#    </a>#}
-{#    <h3>#}
-{#        <a href="{% url 'shop:product_detail' item.product.id item.product.slug %}">#}
-{#            نام محصول: {{ item.product.name }}#}
-{#        </a>#}
-{#    </h3>#}
-{##}
-{#    <p>تعداد: <span class="quantity">{{ item.quantity }}</span></p>#}
-{#    <p>قیمت هر محصول: <span>{{ item.price }}</span> تومان</p>#}
-{#    <p>قیمت کل: <span class="item-total">{{ item.price|floatformat:0|add:""|add:item.quantity|floatformat:0 }}</span> تومان</p>#}
-{##}
-{#    <button class="btn-update" data-action="add">+</button>#}
-{#    <button class="btn-update" data-action="decrease">-</button>#}
-{#    <button class="btn-remove">❌ حذف</button>#}
-{#</div>#}
-{#<hr>#}
-{#{% empty %}#}
-{#<p>سبد خرید شما خالی است.</p>#}
-{#{% endfor %}#}
-{##}
-{#<p><strong>قیمت کل: </strong><span id="summary-total">{{ cart.get_total_price }}</span> تومان</p>#}
-{#<p><strong>هزینه ارسال: </strong><span id="post-price">{{ cart.get_post_price }}</span> تومان</p>#}
-{#<p><strong>مبلغ قابل پرداخت: </strong><span id="final-price">{{ cart.get_finale_price }}</span> تومان</p>#}
-{##}
-{#<a href="{% url 'orders:verify-phone' %}">ادامه خرید</a> |#}
-{#<a href="{% url 'shop:products' %}">بازگشت به محصولات</a> |#}
-{#<a href="{% url 'orders:logout' %}">خروج از حساب</a>#}
-{#<script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>#}
-{#<script>#}
-{#$(document).ready(function () {#}
-{#    $('.btn-update').click(function () {#}
-{#        let action = $(this).data('action');#}
-{#        let itemDiv = $(this).closest('.product-item');#}
-{#        let itemId = itemDiv.data('item-id');#}
-{##}
-{#        $.ajax({#}
-{#            url: "{% url 'cart:update_quantity' %}",#}
-{#            type: "POST",#}
-{#            data: {#}
-{#                'item_id': itemId,#}
-{#                'action': action,#}
-{#                'csrfmiddlewaretoken': '{{ csrf_token }}'#}
-{#            },#}
-{#            success: function (response) {#}
-{#                if (response.success) {#}
-{#                    itemDiv.find('.quantity').text(response.quantity);#}
-{#                    itemDiv.find('.item-total').text(response.total + ' تومان');#}
-{#                    $('#cart-count').text(response.item_count);#}
-{#                    $('#cart-total').text(response.total_price + ' تومان');#}
-{#                    $('#summary-total').text(response.total_price);#}
-{#                    $('#final-price').text(response.finale_price);#}
-{#                } else {#}
-{#                    alert("خطا: " + response.error);#}
-{#                }#}
-{#            },#}
-{#            error: function () {#}
-{#                alert("مشکلی در به‌روزرسانی تعداد پیش آمده.");#}
-{#            }#}
-{#        });#}
-{#    });#}
-{##}
-{#    $('.btn-remove').click(function () {#}
-{#        let itemDiv = $(this).closest('.product-item');#}
-{#        let itemId = itemDiv.data('item-id');#}
-{##}
-{#        $.ajax({#}
-{#            url: "{% url 'cart:remove_item' %}",#}
-{#            type: "POST",#}
-{#            data: {#}
-{#                'item_id': itemId,#}
-{#                'csrfmiddlewaretoken': '{{ csrf_token }}'#}
-{#            },#}
-{#            success: function (response) {#}
-{#                if (response.success) {#}
-{#                    itemDiv.remove();#}
-{#                    $('#cart-count').text(response.item_count);#}
-{#                    $('#cart-total').text(response.total_price + ' تومان');#}
-{#                    $('#summary-total').text(response.total_price);#}
-{#                    $('#final-price').text(response.finale_price);#}
-{#                } else {#}
-{#                    alert("خطا در حذف محصول");#}
-{#                }#}
-{#            },#}
-{#            error: function () {#}
-{#                alert("مشکلی در اتصال به سرور رخ داد.");#}
-{#            }#}
-{#        });#}
-{#    });#}
-{#});#}
-{#</script>#}
-{##}
-{#{% endblock %}#}
-{##}
 {% extends 'parent/base.html' %}
 {% load static %}
 {% block title %}سبد خرید{% endblock %}
@@ -119,7 +16,7 @@
                 {% if item.product.images.first %}
                   <img src="{{ item.product.images.first.image_file.url }}" alt="{{ item.product.name }}">
                 {% else %}
-                  <img src="{% static 'images/no-image.jpg' %}" alt="بدون تصویر">
+                    <img src="{% static 'images/no-image.jpg' %}" alt="بدون تصویر">
                 {% endif %}
               </a>
               <span class="price">{{ item.price|floatformat:0 }} تومان</span>
@@ -131,7 +28,6 @@
               <p class="mt-2">تعداد: <span class="quantity fw-bold">{{ item.quantity }}</span></p>
               <p>قیمت کل: <span class="item-total fw-bold">{{ item.price|floatformat:0|add:""|add:item.quantity|floatformat:0 }}</span> تومان</p>
 
-              <!-- دکمه‌های کنترل -->
               <div class="d-flex justify-content-center gap-2 mt-3 flex-wrap">
                 <button class="main-border-button small-btn btn-update" data-action="add">+</button>
                 <button class="main-border-button small-btn btn-update" data-action="decrease">−</button>
@@ -149,7 +45,6 @@
 
     </div>
 
-    <!-- جمع کل فقط وقتی سبد خرید پره -->
     <div class="row mt-5">
       <div class="col-lg-6 offset-lg-3 text-center">
         <div class="border p-4 rounded bg-light">
@@ -165,7 +60,6 @@
       </div>
     </div>
 
-    <!-- دکمه‌های پایین صفحه (همیشه نمایش داده شوند) -->
     <div class="row mt-4">
       <div class="col-lg-6 offset-lg-3 text-center">
         <div class="d-flex justify-content-center gap-3 flex-wrap">
@@ -179,7 +73,6 @@
   </div>
 </div>
 
-<!-- jQuery -->
 <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
 
 <script>
@@ -256,6 +149,8 @@ $(document).ready(function () {
     });
 });
 </script>
+
+
 <style>
 
 .main-button,

@@ -6,14 +6,12 @@
         <meta charset="utf-8">
         <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
         <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@100;200;300;400;500;600;700;800;900&display=swap" rel="stylesheet">
-        <link rel="icon" type="image/png" href="{% static 'images/free-store-icon-2017-thumb.png'  %} ">
+        <link rel="icon" type="image/png" href="{% static 'images/favicon.png' %} ">
         <title>shop | {% block title %}{% endblock %}</title>
 
-        <!-- Bootstrap core CSS -->
         <link href="{% static 'vendor/bootstrap/css/bootstrap.min.css' %}" rel="stylesheet">
 
 
-        <!-- Additional CSS Files -->
         <link rel="stylesheet" href="{% static 'css/fontawesome.css' %}">
         <link rel="stylesheet" href="{% static 'css/templatemo-lugx-gaming.css' %}">
         <link rel="stylesheet" href="{% static 'css/owl.css' %}">
@@ -25,20 +23,16 @@
   </head>
 
   <body>
-    <!-- Header -->
     {% include 'partials/header.html' %}
 
-    <!-- Main Content -->
     <main>
       {% block content %}
       {% endblock %}
     </main>
 
-    <!-- Footer -->
     {% include 'partials/footer.html' %}
 
-      <!-- Scripts -->
-    <!-- Bootstrap core JavaScript -->
+
     <script src={% static 'vendor/jquery/jquery.min.js' %}></script>
     <script src={% static 'vendor/bootstrap/js/bootstrap.min.js' %}></script>
     <script src={% static 'js/isotope.min.js' %}></script>

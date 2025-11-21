@@ -1,40 +1,9 @@
-{#{% extends 'parent/base.html' %}#}
-{#{% block title %}order lists{% endblock %}#}
-{##}
-{#{% block content %}#}
-{#    <h1>لیست سفارش ها#}
-{#    </h1>#}
-{#    <table>#}
-{#    <thead>#}
-{#    <tr>#}
-{#        <th>شماره سفارش</th>#}
-{#        <th>تاریخ سفارش</th>#}
-{#        <th>وضعیت سفارش</th>#}
-{#    </tr>#}
-{#    </thead>#}
-{#    <tbody>#}
-{#    {% for order in orders %}#}
-{#        <tr>#}
-{#        <td><a href="{% url 'orders:order-details' order.id  %}">{{ order.id }}</a></td>#}
-{#        <td>{{ order.created }}</td>#}
-{#        {% if order.paid %}#}
-{#            <td>موفق</td>#}
-{#        {% else %}#}
-{#            <td>ناموفق</td>#}
-{#        {% endif %}#}
-{#        </tr>#}
-{#    {% endfor %}#}
-{#    </tbody>#}
-{#    </table>#}
-{#{% endblock %}#}
-{##}
 {% extends 'parent/base.html' %}
 {% load static %}
 
 {% block title %}لیست سفارش‌ها{% endblock %}
 
 {% block content %}
-<!-- Start Orders Section -->
 <section class="section">
   <div class="container">
     <div class="section-heading text-center mb-5">
@@ -102,5 +71,4 @@
   color: #fff;
 }
 </style>
-<!-- End Orders Section -->
 {% endblock %}
