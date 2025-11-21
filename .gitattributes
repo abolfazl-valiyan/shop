@@ -1,7 +1,12 @@
-static/* linguist-vendored
-media/* linguist-vendored
 
-templates/* linguist-vendored
-**/templates/* linguist-vendored
+*.py linguist-language=Python
 
-**/migrations/* linguist-vendored
+static/js/* linguist-vendored
+assets/js/* linguist-vendored
+node_modules/* linguist-vendored=false linguist-detectable=false
+
+*.html linguist-language=Python
+
+*.html linguist-documentation=false
+
+manage.py linguist-language=Python
