@@ -1,5 +1,7 @@
 {% extends 'parent/base.html' %}
 {% load static %}
+{% load price_filters %}
+
 
 {% block title %}{{ product.name }}{% endblock %}
 
@@ -25,7 +27,7 @@
         <h4>{{ product.name }}</h4>
 
         {% if product.off %}
-          <span class="price"><em>{{ product.price }} تومان</em> {{ product.new_price }} تومان</span>
+          <span class="price"><em>{{ product.price|price }} تومان</em> {{ product.new_price|price }} تومان</span>
         {% else %}
           <span class="price">{{ product.price }} تومان</span>
         {% endif %}

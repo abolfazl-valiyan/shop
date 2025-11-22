@@ -1,5 +1,7 @@
 {% extends 'parent/base.html' %}
 {% load static %}
+{% load price_filters %}
+
 {% block title %}سبد خرید{% endblock %}
 {% block content %}
 
@@ -19,14 +21,14 @@
                     <img src="{% static 'images/no-image.jpg' %}" alt="بدون تصویر">
                 {% endif %}
               </a>
-              <span class="price">{{ item.price|floatformat:0 }} تومان</span>
+              <span class="price">{{ item.price|floatformat:0|price }} تومان</span>
             </div>
 
             <div class="down-content text-center">
               <span class="category">{{ item.product.category.name }}</span>
               <h4>{{ item.product.name }}</h4>
               <p class="mt-2">تعداد: <span class="quantity fw-bold">{{ item.quantity }}</span></p>
-              <p>قیمت کل: <span class="item-total fw-bold">{{ item.price|floatformat:0|add:""|add:item.quantity|floatformat:0 }}</span> تومان</p>
+              <p>قیمت کل: <span class="item-total fw-bold">{{ item.price|floatformat:0|add:""|add:item.quantity|floatformat:0|price }}</span> تومان</p>
 
               <div class="d-flex justify-content-center gap-2 mt-3 flex-wrap">
                 <button class="main-border-button small-btn btn-update" data-action="add">+</button>
@@ -48,9 +50,9 @@
     <div class="row mt-5">
       <div class="col-lg-6 offset-lg-3 text-center">
         <div class="border p-4 rounded bg-light">
-          <p><strong>جمع کل:</strong> <span id="summary-total">{{ cart.get_total_price }}</span> تومان</p>
-          <p><strong>هزینه ارسال:</strong> <span id="post-price">{{ cart.get_post_price }}</span> تومان</p>
-          <p><strong>مبلغ نهایی:</strong> <span id="final-price">{{ cart.get_finale_price }}</span> تومان</p>
+          <p><strong>جمع کل:</strong> <span id="summary-total">{{ cart.get_total_price|price }}</span> تومان</p>
+          <p><strong>هزینه ارسال:</strong> <span id="post-price">{{ cart.get_post_price|price }}</span> تومان</p>
+          <p><strong>مبلغ نهایی:</strong> <span id="final-price">{{ cart.get_finale_price|price }}</span> تومان</p>
                 {% if cart and cart|length > 0 %}
 
                     <a href="{% url 'orders:create-order' %}" class="main-button">ادامه خرید</a>
@@ -77,6 +79,11 @@
 
 <script>
 $(document).ready(function () {
+
+    function formatPrice(number) {
+        return number.toString().replace(/\B(?=(\d{3})+(?!\d))/g, ",");
+    }
+
     $('.btn-update').click(function () {
         let action = $(this).data('action');
         let itemDiv = $(this).closest('.product-item');
@@ -93,9 +100,11 @@ $(document).ready(function () {
             success: function (response) {
                 if (response.success) {
                     itemDiv.find('.quantity').text(response.quantity);
-                    itemDiv.find('.item-total').text(response.total );
-                    $('#summary-total').text(response.total_price);
-                    $('#final-price').text(response.finale_price);
+                    itemDiv.find('.item-total').text(formatPrice(response.total));
+                    $('#summary-total').text(formatPrice(response.total_price));
+                    $('#final-price').text(formatPrice(response.finale_price));
+                    $('#post-price').text(formatPrice(response.post_price));
+
                 } else {
                     alert("خطا: " + response.error);
                 }
@@ -105,6 +114,7 @@ $(document).ready(function () {
             }
         });
     });
+
 
     $('.btn-remove').click(function () {
         let itemDiv = $(this).closest('.product-item');
@@ -120,9 +130,10 @@ $(document).ready(function () {
             success: function (response) {
                 if (response.success) {
                     itemDiv.remove();
-                    $('#summary-total').text(response.total_price);
-                    $('#final-price').text(response.finale_price);
-                      Swal.fire({
+                    $('#summary-total').text(formatPrice(response.total_price));
+                    $('#final-price').text(formatPrice(response.finale_price));
+                    $('#post-price').text(formatPrice(response.post_price));
+                    Swal.fire({
                         icon: 'success',
                         title: 'با موفقیت حذف شد!',
                         text: 'محصول از سبد خرید شما حذف شد',
@@ -130,7 +141,7 @@ $(document).ready(function () {
                         timer: 2000,
                         toast: true,
                         position: 'top-start',
-                      });
+                    });
                 } else {
                     Swal.fire({
                       icon: 'error',
@@ -139,7 +150,6 @@ $(document).ready(function () {
                       confirmButtonText: 'باشه',
                       confirmButtonColor: '#e74c3c',
                     });
-
                 }
             },
             error: function () {
@@ -147,9 +157,9 @@ $(document).ready(function () {
             }
         });
     });
+
 });
 </script>
-
 
 <style>
 

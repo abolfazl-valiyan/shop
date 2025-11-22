@@ -1,6 +1,7 @@
 {% extends 'parent/base.html' %}
 {% load static %}
 {% block title %}صفحه اصلی{% endblock %}
+{% load price_filters %}
 
 {% block content %}
 
@@ -45,9 +46,9 @@
               {% endif %}
             </a>
             {% if product.new_price %}
-              <span class="price"><em>{{ product.price }}</em>{{ product.new_price }}</span>
+              <span class="price"><em>{{ product.price|price }}</em>{{ product.new_price|price }}</span>
             {% else %}
-              <span class="price">{{ product.price }}</span>
+              <span class="price">{{ product.price|price }}</span>
             {% endif %}
           </div>
           <div class="down-content">

@@ -43,6 +43,8 @@ def update_quantity(request):
             'success': True,
             'quantity':cart.cart[item_id]['quantity'],
             'total':cart.cart[item_id]['quantity'] * cart.cart[item_id]['price'],
+            'post_price': cart.get_post_price(),
+            'finale_price': cart.get_finale_price(),
         }
         return JsonResponse(context)
     except:
