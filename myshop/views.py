@@ -1,10 +1,12 @@
-from django.shortcuts import render,get_object_or_404
+from django.shortcuts import render,get_object_or_404,redirect
 from .models import *
 from django.core.paginator import Paginator, EmptyPage, PageNotAnInteger
 from django.contrib.postgres.search import TrigramSimilarity
 from .forms import SearchPost
 from django.shortcuts import render
 from .models import Product, Category
+from django.http import JsonResponse
+from .forms import ContactForm
 
 def home(request):
     trending_products = Product.objects.all().order_by('-created')[:8]
@@ -60,7 +62,7 @@ def product_detail(request, id, slug):
     }
     return render(request, 'shop/product_detail.html', context)
 def content(request):
-    return render(request, 'shop/content.html')
+    return render(request, 'shop/contact.html')
 def search(request):
     query = None
     result = []
@@ -83,3 +85,28 @@ def search(request):
         'result': result
     }
     return render(request, 'shop/search.html', context)
+
+
+
+def contact(request):
+    if request.method == "POST":
+        name = request.POST.get("name")
+        surname = request.POST.get("surname")
+        email = request.POST.get("email")
+        subject = request.POST.get("subject")
+        message = request.POST.get("message")
+
+        if name and surname and email and message:
+            ContactMessage.objects.create(
+                name=name,
+                surname=surname,
+                email=email,
+                subject=subject,
+                message=message
+            )
+            return JsonResponse({"status": "success"})
+        else:
+            return JsonResponse({"status": "error"})
+
+
+    return render(request, "shop/contact.html")

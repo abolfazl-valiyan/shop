@@ -19,3 +19,10 @@ class ProductAdmin(admin.ModelAdmin):
     prepopulated_fields = {'slug': ('name',)}
     list_filter = ['created','updated']
     inlines = [ImageInLine, FeatureInLine]
+
+@admin.register(ContactMessage)
+class ContactMessageAdmin(admin.ModelAdmin):
+    list_display = ('name', 'surname', 'email', 'subject', 'created_at')
+    list_filter = ('created_at',)
+    search_fields = ('name', 'surname', 'email', 'subject', 'message')
+    ordering = ('-created_at',)

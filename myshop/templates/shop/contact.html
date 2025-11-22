@@ -31,7 +31,8 @@
                 </div>
               </div>
               <div class="col-lg-12">
-                <form id="contact-form" action="" method="post">
+                <form id="contact-form" action="{% url 'shop:send' %}" method="post">
+                    {% csrf_token %}
                   <div class="row">
                     <div class="col-lg-6">
                       <fieldset>
@@ -73,4 +74,50 @@
     </div>
   </div>
 
+<script>
+document.getElementById("contact-form").addEventListener("submit", function(e){
+    e.preventDefault();
+
+    let form = this;
+    let formData = new FormData(form);
+
+    fetch(form.action || window.location.href, {
+        method: "POST",
+        headers: {"X-CSRFToken": "{{ csrf_token }}"},
+        body: formData
+    })
+    .then(res => res.json())
+    .then(data => {
+        if(data.status === "success"){
+            Swal.fire({
+                icon: 'success',
+                title: 'پیام ارسال شد!',
+                toast: true,
+                position: 'top-end',
+                showConfirmButton: false,
+                timer: 2500,
+                timerProgressBar: true
+            });
+            form.reset();
+        } else {
+            Swal.fire({
+                icon: 'error',
+                title: 'خطا!',
+                text: 'فرم را کامل پر کنید',
+                confirmButtonText: 'باشه'
+            });
+        }
+    })
+    .catch(err => {
+        Swal.fire({
+            icon: 'error',
+            title: 'خطا!',
+            text: 'مشکلی در ارسال رخ داد.',
+            confirmButtonText: 'باشه'
+        });
+    });
+});
+</script>
+
 {% endblock %}
+
