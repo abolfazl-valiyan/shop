@@ -7,19 +7,37 @@ from django.shortcuts import render
 from .models import Product, Category
 from django.http import JsonResponse
 from .forms import ContactForm
+from django.db.models import Sum, F, ExpressionWrapper, FloatField
+
+
 
 def home(request):
-    trending_products = Product.objects.all().order_by('-created')[:8]
+    trending_products = Product.objects.annotate(
+        sold_count=Sum('order_items__quantity')
+    ).order_by('-sold_count')[:8]
 
-    top_products = Product.objects.exclude(new_price=None).order_by('new_price')[:6]
+    top_products = Product.objects.annotate(
+        discount=ExpressionWrapper(F('price') - F('new_price'), FloatField())
+    ).exclude(new_price=None).order_by('-discount')[:6]
 
     categories = Category.objects.all()[:5]
 
+
+    paginator = Paginator(trending_products, 4)
+    page = request.GET.get('page')
+    try:
+        products = paginator.page(page)
+    except PageNotAnInteger:
+        products = paginator.page(1)
+    except EmptyPage:
+        products = paginator.page(paginator.num_pages)
     context = {
         'trending_products': trending_products,
         'top_products': top_products,
         'categories': categories,
+        'products': products,
     }
+
 
     return render(request, 'shop/home.html', context)
 
@@ -46,7 +64,6 @@ def product_list(request, category_slug=None):
         'products': products,
         'categories': categories,
     }
-    print("Category slug received:", category_slug)
     return render(request, 'shop/product_list.html', context)
 
 

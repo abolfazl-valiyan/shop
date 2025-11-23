@@ -6,6 +6,7 @@ from myshop.models import Product
 from .cart import Cart
 from django.http import JsonResponse
 from django.contrib.auth.decorators import login_required
+from django.core.paginator import Paginator, EmptyPage, PageNotAnInteger
 
 
 @login_required
@@ -25,7 +26,21 @@ def add_to_cart(request,product_id):
 
 def cart_detail(request):
     cart = Cart(request)
-    return render(request,'cart/detail.html',{'cart':cart})
+    cart_items = list(cart)
+    paginator = Paginator(cart_items, 4)
+    page = request.GET.get('page')
+    try:
+        products = paginator.page(page)
+    except PageNotAnInteger:
+        products = paginator.page(1)
+    except EmptyPage:
+        products = paginator.page(paginator.num_pages)
+    context = {
+        'cart_items':cart_items,
+        'cart':cart,
+        'products':products,
+    }
+    return render(request,'cart/detail.html',context)
 @require_POST
 def update_quantity(request):
     item_id = request.POST.get('item_id')

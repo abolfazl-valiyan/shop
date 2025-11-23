@@ -34,7 +34,7 @@
     </div>
 
     <div class="row">
-      {% for product in trending_products %}
+      {% for product in products %}
       <div class="col-lg-3 col-md-6 mb-4">
         <div class="item">
           <div class="thumb">
@@ -61,9 +61,33 @@
       {% empty %}
       <p>محصولی برای نمایش وجود ندارد.</p>
       {% endfor %}
+        {% if products.paginator.num_pages > 1 %}
+    <div class="row mt-4">
+      <div class="col-lg-12">
+        <ul class="pagination">
+          {% if products.has_previous %}
+            <li><a href="?page={{ products.previous_page_number }}"> &lt; </a></li>
+          {% endif %}
+
+          {% for i in products.paginator.page_range %}
+            {% if products.number == i %}
+              <li><a class="is_active" href="#">{{ i }}</a></li>
+            {% else %}
+              <li><a href="?page={{ i }}">{{ i }}</a></li>
+            {% endif %}
+          {% endfor %}
+
+          {% if products.has_next %}
+            <li><a href="?page={{ products.next_page_number }}"> &gt; </a></li>
+          {% endif %}
+        </ul>
+      </div>
+    </div>
+    {% endif %}
     </div>
   </div>
 </div>
+
 
 
 <div class="section most-played">
