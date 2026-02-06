@@ -78,8 +78,7 @@ def product_detail(request, id, slug):
         'related_products': related_products,
     }
     return render(request, 'shop/product_detail.html', context)
-def content(request):
-    return render(request, 'shop/contact.html')
+
 def search(request):
     query = None
     result = []

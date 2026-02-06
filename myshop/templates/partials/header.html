@@ -11,7 +11,7 @@
                     <ul class="nav">
                       <li><a href="{% url 'shop:products' %}" >خانه</a></li>
                       <li><a href="{% url 'shop:product_list' %}">فروشگاه</a></li>
-                      <li><a href="{% url 'shop:content' %}">تماس با ما</a></li>
+                      <li><a href="{% url 'shop:contact' %}">تماس با ما</a></li>
                         {% if request.user.is_authenticated %}
                         <li>
                             <a href="{% url 'cart:cart_detail' %}">
