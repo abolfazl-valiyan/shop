@@ -62,7 +62,7 @@ def verify_code(request):
                     cart.save_to_user(user)
 
                     # send sms
-                login(request, user)
+                login(request, user ,backend='django.contrib.auth.backends.ModelBackend')
                 request.session.pop('verification_code', None)
                 request.session.pop('phone', None)
                 if 'verification_code' in request.session:

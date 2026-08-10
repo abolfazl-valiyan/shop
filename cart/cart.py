@@ -40,12 +40,22 @@ class Cart:
     def __len__(self):
         return sum(item['quantity'] for item in self.cart.values())
     def __iter__(self):
-        products_ids = self.cart.keys()
-        products = Product.objects.filter(id__in=products_ids)
-        cart_dict =self.cart.copy()
+        product_ids = self.cart.keys()
+        products = Product.objects.filter(id__in=product_ids)
+
+        # ساخت یک دیکشنری مجزا برای جلوگیری از ذخیره آبجکت Model در self.cart
+        cart_copy = {}
+        for product_id, item in self.cart.items():
+            cart_copy[product_id] = item.copy()
+
+        # اختصاص آبجکت محصول به کپی موقت
         for product in products:
-            cart_dict[str(product.id)]['product'] = product
-        for item in cart_dict.values():
+            product_id = str(product.id)
+            if product_id in cart_copy:
+                cart_copy[product_id]['product'] = product
+
+        # محاسبه قیمت کل و yield کردن آیتم‌ها
+        for item in cart_copy.values():
             item['total'] = item['price'] * item['quantity']
             yield item
     def get_finale_price(self):
